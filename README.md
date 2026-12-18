@@ -1,21 +1,21 @@
-# FSD_Midterm2 — Hotel Management
+# FSD_Midterm2 
 
-A simple Node.js, Express, and MongoDB app for managing rooms, customers, and room bookings.
+This project is a simple hotel management system built with Node.js, Express, and MongoDB. It manages rooms, customers, and bookings through a basic web interface and REST API. It validates booking dates and guest capacity, calculates booking totals from nightly room prices, detects date conflicts, and allows confirmed bookings to be cancelled.
 
-## Run it
-
-1. Ensure MongoDB is running locally.
-2. Open a terminal in `Backend` and run `npm install`.
-3. Copy `Backend/.env.example` to `Backend/.env` if you want to set a custom port or MongoDB URI. Defaults are port 3000 and `mongodb://localhost:27017/Midterm2`.
-4. From `Backend`, run `npm run dev`.
-5. Open `http://localhost:3000` in your browser.
-
-## Booking API
-
-- `POST /api/bookings` — create booking. Send `customerId`, `roomId`, `checkInDate`, `checkOutDate`, and `numberOfGuests`. The API calculates `totalAmount` from the room price and number of nights. `bookingStatus` starts as `confirmed`; `bookingDate` is automatic.
-- `GET /api/booking` — list bookings.
-- `GET /api/booking/:id` — retrieve one booking.
-- `GET /api/booking/customer/:customerId` — retrieve a customer's bookings.
-- `PUT /api/booking/:id/cancel` — cancel a booking.
-
-The API checks that customer and room IDs exist, the guest count fits the room, dates are valid, and the room is not already booked for overlapping dates. Confirmed bookings reserve those dates; cancelled bookings release them.
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/rooms` | Add a hotel room |
+| `GET /api/rooms` | List all hotel rooms |
+| `GET /api/rooms/:id` | Retrieve one hotel room |
+| `PUT /api/rooms/:id` | Update a hotel room |
+| `DELETE /api/rooms/:id` | Delete a hotel room |
+| `POST /api/customers` | Register a new customer |
+| `GET /api/customers` | List all registered customers |
+| `GET /api/customers/:id` | Retrieve one customer |
+| `PUT /api/customers/:id` | Update customer details |
+| `DELETE /api/customers/:id` | Delete a customer |
+| `POST /api/bookings` | Create a room booking |
+| `GET /api/booking` | List all room bookings |
+| `GET /api/booking/:id` | Retrieve one room booking |
+| `GET /api/booking/customer/:customerId` | List bookings for customer |
+| `PUT /api/booking/:id/cancel` | Cancel a confirmed booking |
