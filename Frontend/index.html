@@ -1,33 +1,16 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hotel Management</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hotel Management</title><link rel="stylesheet" href="styles.css"></head>
 <body>
-  <h1>Hotel Management</h1>
-  <h2>Rooms</h2>
-  <p><a href="#customers">Go to customer management</a></p>
-  <h3>Add or update a room</h3>
-  <form id="roomForm"><input type="hidden" id="roomId">
-    <p><label>Room number <input id="roomNumber" required></label></p><p><label>Room type <input id="roomType" required></label></p>
-    <p><label>Price per night <input id="pricePerNight" type="number" min="0" required></label></p><p><label>Capacity <input id="capacity" type="number" min="1" required></label></p>
-    <p><label>Amenities (comma separated) <input id="amenities"></label></p><p><label>Status <select id="status"><option>available</option><option>booked</option><option>maintenance</option></select></label></p>
-    <button type="submit">Save room</button><button type="button" id="cancelRoomEdit" hidden>Cancel edit</button>
-  </form><p id="roomMessage"></p><button id="refreshRooms">Refresh rooms</button>
-  <table><thead><tr><th>Room</th><th>Type</th><th>Price/night</th><th>Capacity</th><th>Amenities</th><th>Status</th><th>Actions</th></tr></thead><tbody id="roomList"></tbody></table>
-
-  <hr id="customers">
-  <h2>Customers</h2>
-  <h3>Register or update a customer</h3>
-  <form id="customerForm"><input type="hidden" id="customerId">
-    <p><label>Customer name <input id="customerName" required></label></p><p><label>Email <input id="email" type="email" required></label></p>
-    <p><label>Phone <input id="phone" required></label></p><p><label>Address <input id="address" required></label></p><p><label>ID proof type <input id="idProofType" required placeholder="Passport, driver's license, etc."></label></p>
-    <button type="submit">Save customer</button><button type="button" id="cancelCustomerEdit" hidden>Cancel edit</button>
-  </form><p id="customerMessage"></p><button id="refreshCustomers">Refresh customers</button>
-  <table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>ID proof type</th><th>Created</th><th>Actions</th></tr></thead><tbody id="customerList"></tbody></table>
-  <script src="app.js"></script>
-</body>
-</html>
+<h1>Hotel Management</h1>
+<h2>Rooms</h2><p><a href="#customers">Customers</a> | <a href="#bookings">Bookings</a></p>
+<h3>Add or update a room</h3><form id="roomForm"><input type="hidden" id="roomId">
+<p><label>Room number <input id="roomNumber" required></label></p><p><label>Room type <input id="roomType" required></label></p><p><label>Price per night <input id="pricePerNight" type="number" min="0" required></label></p><p><label>Capacity <input id="capacity" type="number" min="1" required></label></p><p><label>Amenities (comma separated) <input id="amenities"></label></p><p><label>Status <select id="status"><option>available</option><option>booked</option><option>maintenance</option></select></label></p><button type="submit">Save room</button><button type="button" id="cancelRoomEdit" hidden>Cancel edit</button></form>
+<p id="roomMessage"></p><button id="refreshRooms">Refresh rooms</button><table><thead><tr><th>Room</th><th>Type</th><th>Price/night</th><th>Capacity</th><th>Amenities</th><th>Status</th><th>Actions</th></tr></thead><tbody id="roomList"></tbody></table>
+<hr id="customers"><h2>Customers</h2><h3>Register or update a customer</h3>
+<form id="customerForm"><input type="hidden" id="customerId"><p><label>Customer name <input id="customerName" required></label></p><p><label>Email <input id="email" type="email" required></label></p><p><label>Phone <input id="phone" required></label></p><p><label>Address <input id="address" required></label></p><p><label>ID proof type <input id="idProofType" required></label></p><button type="submit">Save customer</button><button type="button" id="cancelCustomerEdit" hidden>Cancel edit</button></form>
+<p id="customerMessage"></p><button id="refreshCustomers">Refresh customers</button><table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>ID proof</th><th>Created</th><th>Actions</th></tr></thead><tbody id="customerList"></tbody></table>
+<hr id="bookings"><h2>Room bookings</h2><h3>Create a booking</h3>
+<form id="bookingForm"><p><label>Customer <select id="bookingCustomer" required></select></label></p><p><label>Room <select id="bookingRoom" required></select></label></p><p><label>Check-in <input id="checkInDate" type="date" required></label></p><p><label>Check-out <input id="checkOutDate" type="date" required></label></p><p><label>Number of guests <input id="numberOfGuests" type="number" min="1" required></label></p><button type="submit">Create booking</button></form>
+<p id="bookingMessage"></p><button id="refreshBookings">Refresh bookings</button><table><thead><tr><th>Customer</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Guests</th><th>Total</th><th>Status</th><th>Booking date</th><th>Action</th></tr></thead><tbody id="bookingList"></tbody></table>
+<script src="app.js"></script></body></html>
