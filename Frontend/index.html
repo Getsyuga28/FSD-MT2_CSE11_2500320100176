@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel Room Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Hotel Room Manager</h1>
+
+  <h2>Add or update a room</h2>
+  <form id="roomForm">
+    <input type="hidden" id="roomId">
+    <p><label>Room number <input id="roomNumber" required></label></p>
+    <p><label>Room type <input id="roomType" required></label></p>
+    <p><label>Price per night <input id="pricePerNight" type="number" min="0" required></label></p>
+    <p><label>Capacity <input id="capacity" type="number" min="1" required></label></p>
+    <p><label>Amenities (comma separated) <input id="amenities"></label></p>
+    <p><label>Status
+      <select id="status">
+        <option value="available">Available</option>
+        <option value="booked">Booked</option>
+        <option value="maintenance">Maintenance</option>
+      </select>
+    </label></p>
+    <button type="submit">Save room</button>
+    <button type="button" id="cancelEdit" hidden>Cancel edit</button>
+  </form>
+  <p id="message"></p>
+
+  <h2>Rooms</h2>
+  <button id="refresh">Refresh rooms</button>
+  <table>
+    <thead><tr><th>Room number</th><th>Type</th><th>Price/night</th><th>Capacity</th><th>Amenities</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody id="roomList"></tbody>
+  </table>
+  <script src="app.js"></script>
+</body>
+</html>
